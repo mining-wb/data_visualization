@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>班级指标视图</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+<body class="cluster-dashboard single-view">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">LC</span> LearnClusterVis
+    </div>
+    <div class="filters">
+      <label>班级
+        <select id="global-class-filter">
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>专业
+        <select id="global-major-filter">
+          <option value="all">All</option>
+        </select>
+      </label>
+      <label>聚类数
+        <input type="number" id="cluster-count" min="2" max="8" value="3" />
+      </label>
+    </div>
+    <div class="view-controls">
+      <button class="toolbar-btn" id="refresh-btn">刷新</button>
+    </div>
+  </header>
+
+  <main class="single-card-layout">
+    <section class="card scatter-card expanded">
+      <div class="card-header">
+        <span class="card-tag">A</span>
+        <h2>班级散点聚类（Scatter View）</h2>
+        <div id="scatter-summary" class="card-legend"></div>
+      </div>
+      <div id="scatter-view" class="card-body"></div>
+    </section>
+
+    <section class="card student-card expanded">
+      <div class="card-header">
+        <span class="card-tag">B</span>
+        <h2>知识点提交概览（Student View）</h2>
+        <div class="card-legend">Top 知识点及对应题目表现</div>
+      </div>
+      <div id="student-view" class="card-body student-body"></div>
+    </section>
+
+    <section class="card week-card expanded">
+      <div class="card-header">
+        <span class="card-tag">C</span>
+        <h2>周度知识点热力图</h2>
+        <div class="card-legend">选择班级后查看知识点活跃度变化</div>
+      </div>
+      <div id="week-heatmap" class="card-body heatmap-body"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+  <script type="module" src="js/class_dashboard.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>学习者聚类可视化面板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/neon-theme.css">
+  </head>
+  <body class="cluster-dashboard">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">LC</span> LearnClusterVis
+      </div>
+      <div class="filters">
+        <label>班级
+          <select id="global-class-filter">
+            <option value="all">All</option>
+          </select>
+        </label>
+        <label>专业
+          <select id="global-major-filter">
+            <option value="all">All</option>
+          </select>
+        </label>
+        <label>聚类数
+          <input type="number" id="cluster-count" min="2" max="8" value="3" />
+        </label>
+      </div>
+      <div class="view-controls">
+        <button class="toolbar-btn" id="refresh-btn">刷新</button>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="card scatter-card">
+        <div class="card-header">
+          <span class="card-tag">A</span>
+          <h2>聚类视图（Scatter View）</h2>
+          <div id="scatter-summary" class="card-legend"></div>
+          <button class="expand-btn" data-target="scatter-view" data-title="聚类视图（Scatter View）">⤢</button>
+        </div>
+        <div id="scatter-view" class="card-body"></div>
+      </section>
+
+      <section class="card portrait-card">
+        <div class="card-header">
+          <span class="card-tag">B</span>
+          <h2>画像视图（Portrait View）</h2>
+          <button class="expand-btn" data-target="portrait-view" data-title="画像视图（Portrait View）">⤢</button>
+        </div>
+        <div id="portrait-view" class="card-body portrait-body"></div>
+      </section>
+
+      <aside class="card config-card">
+        <div class="card-header">
+          <span class="card-tag">F</span>
+          <h2>聚类设置面板（Cluster Configuration）</h2>
+          <div class="card-legend">拖动范围筛选特征，影响散点图高亮</div>
+          <button class="expand-btn" data-target="cluster-config" data-title="聚类设置面板（Cluster Configuration）">⤢</button>
+        </div>
+        <div id="cluster-config" class="card-body config-body"></div>
+      </aside>
+
+      <section class="card question-card">
+        <div class="card-header">
+          <span class="card-tag">C</span>
+          <h2>题目视图（Question View）</h2>
+          <div class="card-legend">展示最高提交量题目的时间分布与难度</div>
+          <button class="expand-btn" data-target="question-view" data-title="题目视图（Question View）">⤢</button>
+        </div>
+        <div id="question-view" class="card-body question-body"></div>
+      </section>
+
+      <section class="card student-card">
+        <div class="card-header">
+          <span class="card-tag">E</span>
+          <h2>学生视图（Student View）</h2>
+          <div class="card-legend">展示 cluster 内学习者的关键指标</div>
+          <button class="expand-btn" data-target="student-view" data-title="学生视图（Student View）">⤢</button>
+        </div>
+        <div id="student-view" class="card-body student-body"></div>
+      </section>
+
+      <section class="card week-card">
+        <div class="card-header">
+          <span class="card-tag">D</span>
+          <h2>周日志视图（Week View）</h2>
+          <div class="card-legend">热力图表示周度提交次数，颜色越深代表提交越活跃</div>
+          <button class="expand-btn" data-target="week-heatmap" data-title="周日志视图（Week View）">⤢</button>
+        </div>
+        <div id="week-heatmap" class="card-body heatmap-body"></div>
+      </section>
+
+    </main>
+
+    <div id="tooltip" class="viz-tooltip" style="opacity:0;"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

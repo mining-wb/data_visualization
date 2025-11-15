@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>学生画像视图</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">学习行为可视化</a>
+      </div>
+    </nav>
+    <main class="container my-4">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <label class="form-label m-0" for="student-select">选择学生：</label>
+        <select class="form-select w-auto" id="student-select"></select>
+      </div>
+      <section class="row gy-4">
+        <article class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-header">得分与提交次数</div>
+            <div class="card-body">
+              <div id="score-bar-chart"></div>
+            </div>
+          </div>
+        </article>
+        <article class="col-lg-6">
+          <div class="card h-100">
+            <div class="card-header">知识点掌握雷达图</div>
+            <div class="card-body">
+              <div id="knowledge-radar-chart"></div>
+            </div>
+          </div>
+        </article>
+        <article class="col-12">
+          <div class="card">
+            <div class="card-header">异常提交类型热力图</div>
+            <div class="card-body">
+              <div id="anomaly-heatmap"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
+    <script src="js/student.js"></script>
+  </body>
+</html>
+
