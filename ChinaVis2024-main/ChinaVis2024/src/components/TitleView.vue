@@ -68,44 +68,86 @@ import TitleViewData from "../data/TitleViewData.json";
 import RowOfTitle from "@/components/sub_components/RowOfTitle.vue";
 import { clusterStore } from "@/store";
 import { knowledge2Titles, AllTitleList, TitleListSorted } from "@/utils/asset";
+import { computed, watch } from "vue";
+import { ref } from "vue";
 export default {
-  components: {
-    RowOfTitle,
+  components:{
+    RowOfTitle
   },
-  data() {
-    return {
-      TitleList: [],
-      ascending: true,
-    };
-  },
-  computed: {
-    SelectedKnowledge() {
-      return clusterStore().selected_knowledge;
-    },
-    Info_Tooltip() {
-      return clusterStore().hoverTitleInfo;
-    },
-  },
-  watch: {
-    SelectedKnowledge() {
-      if (clusterStore().selected_knowledge == "") {
-        this.TitleList = TitleListSorted(AllTitleList, this.ascending);
-      } else {
-        const listObj = knowledge2Titles.find(
-          (obj) => obj.knowledge === this.SelectedKnowledge
-        );
-        this.TitleList = TitleListSorted(listObj.titleArr, this.ascending);
-      }
-    },
-    ascending() {
-      this.TitleList = TitleListSorted(this.TitleList, this.ascending);
-    },
-  },
-  methods: {
-    findObjectByTitleID(tid) {
+  setup(){
+    //状态
+    const TitleList = ref([])
+    const ascending = ref(true)
+    //计算属性
+    const SelectedKnowledge = computed(()=>clusterStore().selected_knowledge)
+    const Info_Tooltip = computed(()=>clusterStore().hoverTitleInfo)
+    //方法
+    const findObjectByTitleID = (tid) => {
       const obj = TitleViewData.find((item) => item.title_ID === tid);
       return obj;
-    },
-  },
-};
+    }
+    //watch
+    watch(SelectedKnowledge,(newValue)=>{  
+      if (!newValue || newValue === "") {
+        TitleList.value = TitleListSorted(AllTitleList, ascending.value);
+      } else {
+        const listObj = knowledge2Titles.find(
+          (obj) => obj.knowledge === newValue
+        );
+        TitleList.value = TitleListSorted(listObj.titleArr, ascending.value);
+      }
+    })
+    watch(ascending,(newValue)=>{
+      TitleList.value = TitleListSorted(TitleList.value, newValue);
+    })
+    //返回
+    return {
+      TitleList,
+      ascending,
+      SelectedKnowledge,
+      Info_Tooltip,
+      findObjectByTitleID
+    }
+  }
+}
+// export default {
+//   components: {
+//     RowOfTitle,
+//   },
+//   data() {
+//     return {
+//       TitleList: [],
+//       ascending: true,
+//     };
+//   },
+//   computed: {
+//     SelectedKnowledge() {
+//       return clusterStore().selected_knowledge;
+//     },
+//     Info_Tooltip() {
+//       return clusterStore().hoverTitleInfo;
+//     },
+//   },
+//   watch: {
+//     SelectedKnowledge() {
+//       if (clusterStore().selected_knowledge == "") {
+//         this.TitleList = TitleListSorted(AllTitleList, this.ascending);
+//       } else {
+//         const listObj = knowledge2Titles.find(
+//           (obj) => obj.knowledge === this.SelectedKnowledge
+//         );
+//         this.TitleList = TitleListSorted(listObj.titleArr, this.ascending);
+//       }
+//     },
+//     ascending() {
+//       this.TitleList = TitleListSorted(this.TitleList, this.ascending);
+//     },
+//   },
+//   methods: {
+//     findObjectByTitleID(tid) {
+//       const obj = TitleViewData.find((item) => item.title_ID === tid);
+//       return obj;
+//     },
+//   },
+// };
 </script>
